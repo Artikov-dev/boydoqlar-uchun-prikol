@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Boydoq Soati 😂</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: #fff;
+        text-align: center;
+        margin-top: 100px;
+    }
+    #time {
+        font-size: 60px;
+        margin-bottom: 30px;
+    }
+    #message {
+        font-size: 26px;
+        color: #ffe066;
+    }
+</style>
+</head>
+<body>
+
+<div id="time"></div>
+<div id="message"></div>
+
+<script>
+const messages = [
+  // Qisqa va tez ta’sirli
+  "Yolg‘izman, lekin Wi-Fi bor — hayotda hammasi mukammal emasmi? 😅",
+  "Soat dedi: hali ertalab, sevgi esa kechikmoqda.",
+  "Bugun ham telefon jim — rekord yangilanyapti! 🏆",
+  "Boydoq bo‘lganing uchun seni tabriklayman — erkinlik marosimi! 🎉",
+  "Yolg‘izlik — bu faqat kechki reja emas, bu ham lifestyle. 😎",
+  "Hali uchrashuv yo‘q, demak pishib yetyapmiz — sabr! 🍅",
+  "Single va super: ovqatni ham ikkiga bo‘lmaysan. 😋",
+  "Kun: 1, Telefon qo‘ng‘irog‘i: 0 — matematik baho 🧮",
+  "Sevgi topilmasa, kamida choy topiladi. ☕",
+  "Yolg‘izman, lekin mening kompaniyam qahva bilan juda zo‘r. ☕️",
+
+  // Ironik / sarkastik
+  "Sevgi aplikatsiyasi: ‘Sizga mos profil topilmadi’ — haqiqiy sevgi muxbir. 😂",
+  "Romantik kecha: meni va televizorni uchrashuvga chiqardim.",
+  "Qachonki kimdir ‘Biz uchrashamiz’ desa — men qahvani sovitaman.",
+  "Sizni qidiryapman, lekin GPS ishdan chiqdi. 📍",
+  "Ajoyib: kecha ham yakkaman. Bugun ham. Yaqin kunlarda o‘zgarmaydi. 🤷‍♂️",
+  "‘Do‘stlar bilan chiqaman’ — do‘stlar ham bor, sevgi esa yo‘q. Muvozanat saqlanadi.",
+  "Men romantikman — romantik xat yozdim... o‘z telefonimga. 💌",
+  "Ta'tilga bormoqchi edim, lekin sevgidan dam olish kerak emas ekan. 🏝️",
+
+  // Romantik-ish / umidli (hazil bilan)
+  "Sevgi kutib turadi... balki u ham saytda ro‘yxatdan o‘tishni unutgandir.",
+  "Hayotda kimnidir topasan — ammo bugun u shpion bo‘lib chiqdi. 🕵️",
+  "Yaqinda kimdir: ‘Men seni qidiryapman’ — shundoqmi? Menga ham qidiring! 😄",
+  "Yolg‘izman, lekin yuragim tayyor — Wi-Fi signal ham kuchli. ❤️📶",
+  "Sabr qil: sevgi ham GPS orqali manzilga yetib keladi. ⏳",
+  "Kimdir ‘sening qo‘ng‘iroq qilishingni kutyapman’ desa — telefonni o‘chirib qo‘yaman, sinov uchun. 😉",
+
+  // Kutilmagan & kulgili
+  "Kecha men bilan sokinlik uchrashdi — u ham yakkayu meni tanlamadi.",
+  "Uyimda ikki kishi: men va zoom oynasi. Zoom g‘olib. 🥲",
+  "Romantik tarzda ovqat pishirdim — o‘zimni taklif qildim. Yoqdi. 🍝",
+  "Sevgi qachon keladi? — Ehtimol u paket yetkazish xizmatida. 📦",
+  "Match topilmasa, matcha choyi ich: kamida choy bor. 🍵",
+  "Yolg‘iz bo‘lish — bu rejalashtirilgan ertalabki uyqu rejimi. 😴",
+
+  // Kechqurun / yakshanba uslubi
+  "Kechki sayr? Televizor oldi sayr — juda yaqin. 📺",
+  "Shamollashdan qo‘rqaman — sevgi esa sovuq emas. ❄️",
+  "Hafta oxiri: uyda, pastki yotoqda, romantika esa yuqori polda. 🛏️",
+  "Kechki vaqt: men, yostiq, dramatik serial. Uchburchak munosabatlarni hal qilamiz.",
+  "Dam olish kuni: sevgi topmasam ham, pizza bor. 🍕",
+
+  // Motivatsion (hazil aralash)
+  "Boydoqlik — bu imkoniyat: ko‘proq o‘zingni sev, kamroq bahslash. 💪",
+  "Hozir yakkasan, ertaga kim biladi? Ehtimol, ertaga ham yakkasan, ammo yangi qobiliyat bilan. 😄",
+  "O‘zingni rivojlantir: qiziqarli odam bo‘l, shunda sevgi o‘z-o‘zidan keladi (yoki Instagram).",
+  "Sevgi kutish — bu sport turi. Mashq qil, ballaring oshadi. 🏅",
+  "Yolg‘izligingni boylik deb ko‘r: byudjet aniq va toza. 💸",
+
+  // Self-deprecating kulgilar
+  "Men romantikman — men va sovg‘am (men uchun). 🎁",
+  "Dating statistikam: noldan barqaror. 📊",
+  "Mening profilim: ‘Hobbi — Netflix. Maqsad — Netflix bilan uchrashuv.’",
+  "Men romantik soatman — lekin uning batareyasi kam. 🔋",
+
+  // Ancha uzunroq va hikoya uslubida (kulgu uchun)
+  "Bir kuni men restoranga bordim, stol 2 uchun bron: — ‘Siz yolg‘izmisiz?’ — ‘Yo‘q, men o‘zim bilan uchrashuvga kelganman.’ — ‘Nima buyurtma berasiz?’ — ‘Yurak va sabr, iltimos.’",
+  "Mehmonxona: ‘Uch kishilik xona’ — biri men, biri televizor, biri esa menimcha sevgining yo‘qligi. 😂",
+
+  // Alohida 'otvet' tipidagi prikollar
+  "Suhbat: ‘Siz bo‘shmisiz?’ — ‘Yo‘q, men bandman — bandman, lekin bo‘shman.’",
+  "Do‘stlar: ‘Bugun kim bilan chiqasan?’ — ‘Mening ovqatim bilan.’ — ‘Romantik!’",
+
+  // Emojis bilan kuchaytirilgan
+  "Yolg‘izman, lekin mening funda (fundament) kuchli — u choy va non. 🍞☕",
+  "Sevgi hali yo‘q, lekin men optimistman: u albatta gecikadi, chunki u uchun yo‘l uzun. 🚶‍♂️",
+
+  // Super qisqalar (status uchun)
+  "Boydoq va baxtli. 😌",
+  "Single — lekin chiroyli. ✨",
+  "Hozir uchun — men va muzlatgich. 🧊",
+
+  // Qo‘shimcha prikol variantlari (agar kerak bo‘lsa)
+  "Match topilmasa, matcha ichaman — kamida shirinlik bor. 🍵",
+  "Romantik so‘zlar ro‘yxatini yozdim, lekin o‘zimga yubordim — javob hali yo‘q. 😂",
+  "Yolg‘izligim mening superqobiliyat: men hech kimga bo‘ysunmayman (xususan, sevgi). 🦸‍♂️",
+  "Telefonim: ‘Sizda yangi xabar yo‘q’ — qalbim: ‘tabriklaymiz’. 🎉",
+  "Agar sevgi topilmasa, kamida do‘stlik topiladi — va do‘stlik ham yaxshi narsa. 🤝",
+
+  // Yakuniy kulgili eslatma
+  "Eslatma: agar kimdir qo‘ng‘iroq qilsa, avval telefonni tekshirib ko‘r — sening telefonga ishonch ko‘proq. 📱"
+];
+
+
+    function updateClock() {
+        const now = new Date();
+        document.getElementById("time").textContent =
+            now.toLocaleTimeString();
+
+        // har soniyada random mesaj
+        document.getElementById("message").textContent =
+            messages[Math.floor(Math.random() * messages.length)];
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
+
+</body>
+</html>
